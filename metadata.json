@@ -1,0 +1,6 @@
+{
+  "name": "S&P 500 Quantitative Stock Scanner",
+  "description": "An interactive, high-fidelity quantitative stock market scanner dashboard that dynamically filters S&P 500 tickers, computes key deterministic technical indicators (RSI, moving averages, momentum, volume ratio), and provides complete production-grade Python script exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
