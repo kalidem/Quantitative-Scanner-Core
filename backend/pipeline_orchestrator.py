@@ -30,6 +30,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from backend.database import get_db
 from backend.models import Signal
 from backend.integrations import ScannerIntegration, ScoringEngine, MultiAgentSystem
+from multi_agent.crew import StockAnalysisCrew
 from scanner.universe_loader import UniverseLoader
 from scanner.data_fetcher import DataFetcher
 from scanner.filtering import QuantitativeFilter

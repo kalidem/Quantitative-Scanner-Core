@@ -42,13 +42,18 @@ app.all("/api/*", (req, res) => {
   const pythonTargetUrl = `http://127.0.0.1:8000${req.url || req.originalUrl}`;
   const parsed = new URL(pythonTargetUrl);
 
+  // Strip host/Host headers to prevent routing loops back to external Cloud Run ingress templates
+  const headers = { ...req.headers };
+  delete headers.host;
+  delete headers.Host;
+
   const proxyReq = http.request(
     {
       hostname: parsed.hostname,
       port: parsed.port,
       path: parsed.pathname + parsed.search,
       method: req.method,
-      headers: req.headers,
+      headers: headers,
     },
     (proxyRes) => {
       res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
